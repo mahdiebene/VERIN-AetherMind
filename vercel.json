@@ -4,6 +4,10 @@
     {
       "source": "/pitch-deck",
       "destination": "/pitch-deck.html"
+    },
+    {
+      "source": "/pitch-deck/",
+      "destination": "/pitch-deck.html"
     }
   ]
 }
