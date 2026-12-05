@@ -174,7 +174,7 @@ export function UnderwritingQueue({
                   key={status}
                   type="button"
                   onClick={() => setStatusFilter(status)}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
                     statusFilter === status
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'

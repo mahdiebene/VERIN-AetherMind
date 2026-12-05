@@ -168,7 +168,7 @@ export function LoanPlanner({
               disabled={!isEligible}
               value={principal}
               onChange={(e) => setPrincipal(Number(e.target.value))}
-              className="w-full accent-emerald-700 disabled:opacity-40"
+              className="w-full h-7 sm:h-4 cursor-pointer accent-emerald-700 disabled:opacity-40"
             />
             <div className="flex justify-between font-mono text-xs text-slate-400 mt-1 tabular-nums">
               <span>{formatBdt(minSlider)}</span>

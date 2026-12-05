@@ -335,7 +335,7 @@ export function MerchantHalkhata({
                 <button
                   type="button"
                   onClick={() => setEntryFilter('all')}
-                  className={`px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap ${
+                  className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded whitespace-nowrap ${
                     entryFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                   }`}
                 >
@@ -346,7 +346,7 @@ export function MerchantHalkhata({
                     key={t}
                     type="button"
                     onClick={() => setEntryFilter(t)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap ${
+                    className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded whitespace-nowrap ${
                       entryFilter === t ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                     }`}
                   >
@@ -367,21 +367,21 @@ export function MerchantHalkhata({
                   {visibleEntries.map((entry) => (
                     <div key={entry.id} className="p-4 space-y-1.5">
                       <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <span className={`text-xs font-semibold ${typeColorClass(entry.type)}`}>
+                        <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                          <span className={`text-xs font-semibold whitespace-nowrap ${typeColorClass(entry.type)}`}>
                             {ENTRY_TYPE_LABELS[entry.type][language]}
                           </span>
-                          <span className="mx-1.5 text-slate-300" aria-hidden="true">·</span>
-                          <span className="font-mono text-xs text-slate-500">{entry.date}</span>
-                          <span className="mx-1.5 text-slate-300" aria-hidden="true">·</span>
-                          <span className="text-xs text-slate-600">{entry.channel}</span>
+                          <span className="text-slate-300" aria-hidden="true">·</span>
+                          <span className="font-mono text-xs text-slate-500 whitespace-nowrap">{entry.date}</span>
+                          <span className="text-slate-300" aria-hidden="true">·</span>
+                          <span className="text-xs text-slate-600 whitespace-nowrap">{entry.channel}</span>
                         </div>
                         <span className="font-mono text-sm font-semibold tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                           {formatBdt(entry.amountBdt)}
                         </span>
                       </div>
-                      <div className="text-sm font-medium text-slate-900">{entry.counterparty}</div>
-                      <div className="text-xs text-slate-500">{entry.note}</div>
+                      <div className="text-sm font-medium text-slate-900 break-words">{entry.counterparty}</div>
+                      <div className="text-xs text-slate-500 break-words">{entry.note}</div>
                     </div>
                   ))}
                 </div>

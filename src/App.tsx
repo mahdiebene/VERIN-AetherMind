@@ -158,7 +158,7 @@ export default function App() {
   const mobileBreadcrumb = useMemo(() => {
     if (role === 'underwriter') {
       if (underwriterTab === 'queue') return 'Underwriting Queue';
-      if (underwriterTab === 'dossier') return `Dossier · ${selectedMerchant.ownerName}`;
+      if (underwriterTab === 'dossier') return 'Credit Dossier';
       return 'UN SDG 8.10 Impact';
     }
     if (merchantTab === 'halkhata') {
@@ -216,7 +216,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setLanguage('en')}
-                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap ${
+                  className={`min-h-[32px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded transition-colors whitespace-nowrap ${
                     language === 'en' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                   }`}
                 >
@@ -225,7 +225,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setLanguage('bn')}
-                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap ${
+                  className={`min-h-[32px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded transition-colors whitespace-nowrap ${
                     language === 'bn' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                   }`}
                 >
@@ -236,7 +236,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleRoleChange('merchant')}
-                className="px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md transition-colors whitespace-nowrap shrink-0"
+                className="min-h-[36px] sm:min-h-0 px-3 sm:px-4 py-2 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md transition-colors whitespace-nowrap shrink-0"
               >
                 <span className="sm:hidden">Merchant View</span>
                 <span className="hidden sm:inline">Switch to Merchant View</span>
@@ -261,7 +261,7 @@ export default function App() {
               merchants={merchants}
               onSelectMerchant={setSelectedMerchantId}
               onUpdateStatus={handleUpdateStatus}
-              onBackToQueue={() => setUnderwriterTab('queue')}
+              onBackToQueue={() => handleUnderwriterTabChange('queue')}
             />
           )}
 

@@ -132,13 +132,13 @@ function SlideFrame({
       className="print-slide w-full max-w-[1280px] xl:aspect-[16/9] bg-white border border-slate-200 rounded-lg shadow-xs flex flex-col justify-between px-4 sm:px-8 xl:px-10 py-5 sm:py-6 xl:py-7 xl:overflow-hidden"
     >
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 shrink-0">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-0.5 sm:gap-3 min-w-0">
           <span className="inline-flex items-center gap-2 shrink-0">
             <VerinLogo variant="mark" className="w-5 h-5 shrink-0" />
             <span className="font-display text-sm font-bold text-slate-900">VERIN</span>
           </span>
-          <span className="text-slate-300" aria-hidden="true">/</span>
-          <span className="text-[11px] sm:text-xs font-bold uppercase text-emerald-800 truncate">{sectionLabel}</span>
+          <span className="text-slate-300 hidden sm:inline" aria-hidden="true">/</span>
+          <span className="text-[11px] sm:text-xs font-bold uppercase text-emerald-800 leading-snug sm:truncate">{sectionLabel}</span>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs tabular-nums text-slate-600 shrink-0">
           <span className="font-sans font-semibold text-slate-700">Team 3 Idiots</span>
@@ -292,18 +292,18 @@ function Slide2() {
               </div>
               <div className="space-y-2 text-xs font-semibold">
                 <div className="space-y-1">
-                  <div className="flex justify-between gap-2 text-red-900">
+                  <div className="flex justify-between items-baseline gap-3 text-red-900">
                     <span>Informal Dadon (72% APR)</span>
-                    <span className="font-mono whitespace-nowrap">৳10,800 interest</span>
+                    <span className="font-mono whitespace-nowrap shrink-0">৳10,800 interest</span>
                   </div>
                   <div className="h-3 bg-red-100 rounded-sm overflow-hidden">
                     <div className="h-full bg-red-600 w-full" />
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex justify-between gap-2 text-emerald-900">
+                  <div className="flex justify-between items-baseline gap-3 text-emerald-900">
                     <span>Bank Line via VERIN (12% APR)</span>
-                    <span className="font-mono whitespace-nowrap">৳1,059 interest</span>
+                    <span className="font-mono whitespace-nowrap shrink-0">৳1,059 interest</span>
                   </div>
                   <div className="h-3 bg-emerald-100 rounded-sm overflow-hidden">
                     <div className="h-full bg-emerald-700 w-[10%]" />
@@ -367,9 +367,9 @@ function Slide3() {
           45% Mobile Money Penetration Unlocks 2.4M Merchants
         </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-stretch">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 xl:gap-6 items-stretch">
           {/* Left: Visual NFIS Bars + TAM/SAM/SOM */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div className="xl:col-span-5 flex flex-col justify-between gap-4">
             <div className="rounded-xl border border-slate-200 p-4 space-y-3">
               <p className="font-mono text-xs font-bold uppercase text-slate-600">
                 Bangladesh Bank NFIS · Adult Access Gap
@@ -392,32 +392,84 @@ function Slide3() {
               ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-lg border border-slate-200 p-3">
-                <p className="font-mono text-[11px] text-slate-500">TAM</p>
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+              <div className="rounded-lg border border-slate-200 p-2.5 sm:p-3">
+                <p className="font-mono text-[10px] sm:text-[11px] text-slate-500 whitespace-nowrap">TAM</p>
                 <p className="font-mono text-base sm:text-lg font-bold text-slate-900">7.2M+</p>
-                <p className="text-xs text-slate-600">All MSMEs</p>
+                <p className="text-[11px] sm:text-xs text-slate-600">All MSMEs</p>
               </div>
-              <div className="rounded-lg border border-slate-200 p-3">
-                <p className="font-mono text-[11px] text-slate-500">SAM</p>
+              <div className="rounded-lg border border-slate-200 p-2.5 sm:p-3">
+                <p className="font-mono text-[10px] sm:text-[11px] text-slate-500 whitespace-nowrap">SAM</p>
                 <p className="font-mono text-base sm:text-lg font-bold text-slate-900">2.4M</p>
-                <p className="text-xs text-slate-600">MFS-Active</p>
+                <p className="text-[11px] sm:text-xs text-slate-600">MFS-Active</p>
               </div>
-              <div className="rounded-lg border border-emerald-300 bg-emerald-50/60 p-3">
-                <p className="font-mono text-[11px] font-bold text-emerald-800">SOM (Yr 2)</p>
+              <div className="rounded-lg border border-emerald-300 bg-emerald-50/60 p-2.5 sm:p-3">
+                <p className="font-mono text-[10px] sm:text-[11px] font-bold text-emerald-800 whitespace-nowrap">SOM (Yr 2)</p>
                 <p className="font-mono text-base sm:text-lg font-bold text-emerald-800">75K</p>
-                <p className="text-xs text-slate-700">Target Shops</p>
+                <p className="text-[11px] sm:text-xs text-slate-700">Target Shops</p>
               </div>
             </div>
           </div>
 
           {/* Right: Clean Icon Checkmark Matrix */}
-          <div className="lg:col-span-7 rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+          <div className="xl:col-span-7 rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-center min-w-0">
             <p className="font-mono text-xs font-bold uppercase text-slate-600 mb-3">
               Competitive Matrix · Why Open Multi-Bank Wins
             </p>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] xl:min-w-0 text-left border-collapse text-xs sm:text-sm">
+
+            {/* Mobile Card Stack (Zero Horizontal Scroll) */}
+            <div className="md:hidden print:hidden space-y-2.5">
+              {COMP_MATRIX.map((r) => (
+                <div
+                  key={r.name}
+                  className={`rounded-lg border p-3 space-y-2 ${
+                    r.highlight ? 'border-emerald-300 bg-emerald-50/70' : 'border-slate-200 bg-white'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <span className={`text-sm font-bold ${r.highlight ? 'text-emerald-950' : 'text-slate-900'}`}>
+                      {r.name}
+                    </span>
+                    <span
+                      className={`font-mono text-[11px] font-semibold ${
+                        r.bad ? 'text-red-700' : r.highlight ? 'text-emerald-900' : 'text-slate-600'
+                      }`}
+                    >
+                      {r.note}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-700">
+                    {[
+                      { lbl: 'Zero Collat.', ok: r.noCollat },
+                      { lbl: 'Anti-Fake', ok: r.antiFake },
+                      { lbl: 'SHAP Explain', ok: r.explainable },
+                      { lbl: 'Open API', ok: r.openApi },
+                    ].map((cap) => (
+                      <div key={cap.lbl} className="flex items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center justify-center w-4 h-4 rounded-full shrink-0 ${
+                            cap.ok
+                              ? r.highlight
+                                ? 'bg-emerald-700 text-white'
+                                : 'bg-emerald-100 text-emerald-800'
+                              : 'bg-slate-100 text-slate-400'
+                          }`}
+                        >
+                          {cap.ok ? <Check className="w-2.5 h-2.5" /> : <X className="w-2.5 h-2.5" />}
+                        </span>
+                        <span className={cap.ok ? 'font-medium text-slate-800' : 'text-slate-400'}>
+                          {cap.lbl}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Tablet, Desktop & Print Table */}
+            <div className="hidden md:block print:block overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b-2 border-slate-200 text-xs text-slate-600">
                     <th className="py-2 pr-2 font-semibold">Option</th>
@@ -817,14 +869,15 @@ export function PitchDeck() {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
-      <header className="no-print min-h-16 bg-white border-b border-slate-200 px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
+      <header className="no-print min-h-14 sm:min-h-16 bg-white border-b border-slate-200 px-3 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4 sm:sticky sm:top-0 z-30">
         <div className="flex items-center gap-4 min-w-0">
           <a
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0"
+            className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to VERIN Prototype</span>
+            <span className="sm:hidden">Back to App</span>
+            <span className="hidden sm:inline">Back to VERIN Prototype</span>
           </a>
           <span className="text-slate-300 hidden sm:inline" aria-hidden="true">/</span>
           <span className="text-sm font-semibold text-slate-900 truncate hidden sm:inline">
@@ -832,30 +885,33 @@ export function PitchDeck() {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setViewAll((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md whitespace-nowrap"
+            className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md whitespace-nowrap"
           >
             <Grid className="w-3.5 h-3.5" />
-            <span>{viewAll ? 'Single Slide' : 'All 7 Slides'}</span>
+            <span className="sm:hidden">{viewAll ? '1 Slide' : 'All 7'}</span>
+            <span className="hidden sm:inline">{viewAll ? 'Single Slide' : 'All 7 Slides'}</span>
           </button>
           <button
             type="button"
             onClick={() => setShowNotes((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md whitespace-nowrap"
+            className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md whitespace-nowrap"
           >
             <FileText className="w-3.5 h-3.5" />
-            <span>{showNotes ? 'Hide Notes' : 'Pitch Notes'}</span>
+            <span className="sm:hidden">{showNotes ? 'Hide' : 'Notes'}</span>
+            <span className="hidden sm:inline">{showNotes ? 'Hide Notes' : 'Pitch Notes'}</span>
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md whitespace-nowrap"
+            className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md whitespace-nowrap"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Print / Save 7-Page PDF</span>
+            <span className="sm:hidden">Save PDF</span>
+            <span className="hidden sm:inline">Print / Save 7-Page PDF</span>
           </button>
         </div>
       </header>
@@ -873,7 +929,7 @@ export function PitchDeck() {
                     key={meta.number}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded transition-colors duration-100 whitespace-nowrap ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded transition-colors duration-100 whitespace-nowrap ${
                       activeIndex === idx
                         ? 'bg-emerald-700 text-white'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'

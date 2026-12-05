@@ -60,7 +60,7 @@ export function CreditDossier({
             <button
               type="button"
               onClick={onBackToQueue}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Queue</span>
@@ -177,9 +177,12 @@ export function CreditDossier({
           <p className="mt-1 font-mono text-lg sm:text-xl xl:text-2xl font-semibold tabular-nums text-emerald-700 whitespace-nowrap">
             {formatBdt(simAssessment.recommendedLimitBdt)}
           </p>
-          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums">
-            <span className="sm:hidden">Req</span>
-            <span className="hidden sm:inline">Requested</span> {formatBdt(merchant.loanApplication.requestedAmountBdt)} · {merchant.loanApplication.tenorMonths} mo
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums flex flex-wrap items-center gap-x-1">
+            <span className="whitespace-nowrap">
+              <span className="sm:hidden">Req</span>
+              <span className="hidden sm:inline">Requested</span> {formatBdt(merchant.loanApplication.requestedAmountBdt)}
+            </span>
+            <span className="whitespace-nowrap">· {merchant.loanApplication.tenorMonths} mo</span>
           </p>
         </div>
 
@@ -262,12 +265,12 @@ export function CreditDossier({
               {merchant.evidenceSources.map((src) => (
                 <div key={src.id} className="px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <div className="text-sm font-medium text-slate-900">
-                      {src.provider}
-                      <span className="mx-2 text-slate-300" aria-hidden="true">/</span>
-                      <span className="font-mono text-xs text-slate-500">{src.accountRef}</span>
+                    <div className="text-sm font-medium text-slate-900 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span>{src.provider}</span>
+                      <span className="text-slate-300" aria-hidden="true">/</span>
+                      <span className="font-mono text-xs text-slate-500 whitespace-nowrap">{src.accountRef}</span>
                     </div>
-                    <p className="text-xs text-slate-600 mt-1">{src.summary}</p>
+                    <p className="text-xs text-slate-600 mt-1 break-words">{src.summary}</p>
                   </div>
                   <div className="flex sm:block items-center justify-between sm:text-right shrink-0 pt-1 sm:pt-0">
                     <span
@@ -317,11 +320,11 @@ export function CreditDossier({
 
             <div className="mt-2.5 space-y-2">
               <div>
-                <div className="flex justify-between text-xs mb-0.5">
+                <div className="flex justify-between items-baseline gap-2 text-xs mb-0.5">
                   <label htmlFor="sim-days" className="font-medium text-slate-700">
                     Active Halkhata Days (90d)
                   </label>
-                  <span className="font-mono tabular-nums text-slate-900">
+                  <span className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                     {simInputs.activeLedgerDays90} / 90 days
                   </span>
                 </div>
@@ -334,16 +337,16 @@ export function CreditDossier({
                   onChange={(e) =>
                     setSimInputs({ ...simInputs, activeLedgerDays90: Number(e.target.value) })
                   }
-                  className="w-full h-1.5 accent-emerald-700"
+                  className="w-full h-6 sm:h-4 cursor-pointer accent-emerald-700"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs mb-0.5">
+                <div className="flex justify-between items-baseline gap-2 text-xs mb-0.5">
                   <label htmlFor="sim-mfs" className="font-medium text-slate-700">
                     MFS Reconciled Volume Share
                   </label>
-                  <span className="font-mono tabular-nums text-slate-900">
+                  <span className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                     {simInputs.mfsSharePct}%
                   </span>
                 </div>
@@ -356,16 +359,16 @@ export function CreditDossier({
                   onChange={(e) =>
                     setSimInputs({ ...simInputs, mfsSharePct: Number(e.target.value) })
                   }
-                  className="w-full h-1.5 accent-emerald-700"
+                  className="w-full h-6 sm:h-4 cursor-pointer accent-emerald-700"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs mb-0.5">
+                <div className="flex justify-between items-baseline gap-2 text-xs mb-0.5">
                   <label htmlFor="sim-baki" className="font-medium text-slate-700">
                     30-Day Baki Collection Rate
                   </label>
-                  <span className="font-mono tabular-nums text-slate-900">
+                  <span className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                     {simInputs.bakiRecoveryPct}%
                   </span>
                 </div>
@@ -378,16 +381,16 @@ export function CreditDossier({
                   onChange={(e) =>
                     setSimInputs({ ...simInputs, bakiRecoveryPct: Number(e.target.value) })
                   }
-                  className="w-full h-1.5 accent-emerald-700"
+                  className="w-full h-6 sm:h-4 cursor-pointer accent-emerald-700"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs mb-0.5">
+                <div className="flex justify-between items-baseline gap-2 text-xs mb-0.5">
                   <label htmlFor="sim-utility" className="font-medium text-slate-700">
                     Utility Bills On-Time (Last 6 Months)
                   </label>
-                  <span className="font-mono tabular-nums text-slate-900">
+                  <span className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                     {simInputs.utilityOnTimeMonths6} / 6 months
                   </span>
                 </div>
@@ -400,16 +403,16 @@ export function CreditDossier({
                   onChange={(e) =>
                     setSimInputs({ ...simInputs, utilityOnTimeMonths6: Number(e.target.value) })
                   }
-                  className="w-full h-1.5 accent-emerald-700"
+                  className="w-full h-6 sm:h-4 cursor-pointer accent-emerald-700"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs mb-0.5">
+                <div className="flex justify-between items-baseline gap-2 text-xs mb-0.5">
                   <label htmlFor="sim-anomaly" className="font-medium text-slate-700">
                     Benford / Entry-Burst Anomaly Index
                   </label>
-                  <span className="font-mono tabular-nums text-slate-900">
+                  <span className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                     {simInputs.benfordAnomalyScore} / 100
                   </span>
                 </div>
@@ -422,7 +425,7 @@ export function CreditDossier({
                   onChange={(e) =>
                     setSimInputs({ ...simInputs, benfordAnomalyScore: Number(e.target.value) })
                   }
-                  className="w-full h-1.5 accent-amber-700"
+                  className="w-full h-6 sm:h-4 cursor-pointer accent-amber-700"
                 />
               </div>
             </div>
@@ -464,7 +467,7 @@ export function CreditDossier({
               <button
                 type="button"
                 onClick={() => handleDecision('Approved')}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md transition-colors whitespace-nowrap"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Approve Line</span>
@@ -472,14 +475,14 @@ export function CreditDossier({
               <button
                 type="button"
                 onClick={() => handleDecision('Field Check')}
-                className="px-3 py-1.5 text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 hover:bg-amber-100 rounded-md transition-colors whitespace-nowrap"
+                className="px-3 py-2.5 sm:py-1.5 text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 hover:bg-amber-100 rounded-md transition-colors whitespace-nowrap"
               >
                 Request Field Check
               </button>
               <button
                 type="button"
                 onClick={() => handleDecision('Declined')}
-                className="px-3 py-1.5 text-xs font-medium text-red-800 bg-white border border-slate-200 hover:bg-red-50 hover:border-red-200 rounded-md transition-colors whitespace-nowrap"
+                className="px-3 py-2.5 sm:py-1.5 text-xs font-medium text-red-800 bg-white border border-slate-200 hover:bg-red-50 hover:border-red-200 rounded-md transition-colors whitespace-nowrap"
               >
                 Decline
               </button>

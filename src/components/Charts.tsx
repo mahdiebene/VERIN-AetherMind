@@ -309,7 +309,7 @@ export function IntegrityAuditCharts({ scoringInputs }: IntegrityAuditChartsProp
             <p className="text-[11px] text-slate-500">Observed bars vs. natural curve</p>
           </div>
           <span
-            className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded ${
+            className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded whitespace-nowrap shrink-0 ${
               isAlert
                 ? 'bg-red-100 text-red-800'
                 : isFlag
@@ -1140,18 +1140,10 @@ export function PortfolioImpactCharts({
                 : Math.max(3, Math.round((schedule.interestSavedVsDadonBdt / maxCap) * 100));
             return (
               <div key={merchant.id} className="space-y-1.5 sm:space-y-0 sm:grid sm:grid-cols-12 sm:items-center sm:gap-2 text-xs">
-                <div className="flex items-baseline justify-between gap-2 sm:block sm:col-span-4 min-w-0">
-                  <div className="truncate min-w-0">
+                <div className="sm:col-span-4 min-w-0">
+                  <div className="sm:truncate">
                     <span className="font-medium text-slate-900">{merchant.ownerName}</span>
                     <span className="text-[11px] text-slate-500 ml-1">({merchant.district})</span>
-                  </div>
-                  <div className="sm:hidden font-mono tabular-nums whitespace-nowrap shrink-0 text-right">
-                    <span className="font-semibold text-emerald-700">
-                      {formatBdt(assessment.recommendedLimitBdt)}
-                    </span>
-                    <span className="text-[10px] text-slate-500 ml-1.5">
-                      saved {formatBdt(schedule.interestSavedVsDadonBdt)}
-                    </span>
                   </div>
                 </div>
                 <div className="sm:col-span-5 space-y-1">
@@ -1160,6 +1152,14 @@ export function PortfolioImpactCharts({
                   </div>
                   <div className="h-1.5 bg-slate-100 rounded-xs overflow-hidden">
                     <div className="h-full bg-amber-500 rounded-xs" style={{ width: `${savePct}%` }} />
+                  </div>
+                  <div className="flex sm:hidden items-center justify-between gap-2 font-mono tabular-nums text-[11px] pt-0.5">
+                    <span className="font-semibold text-emerald-700 whitespace-nowrap">
+                      Cap {formatBdt(assessment.recommendedLimitBdt)}
+                    </span>
+                    <span className="text-slate-500 whitespace-nowrap">
+                      Saved {formatBdt(schedule.interestSavedVsDadonBdt)}
+                    </span>
                   </div>
                 </div>
                 <div className="hidden sm:block sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap">
