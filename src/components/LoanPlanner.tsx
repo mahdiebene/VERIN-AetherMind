@@ -133,29 +133,29 @@ export function LoanPlanner({
         <form
           onSubmit={handleApply}
           noValidate
-          className="xl:col-span-7 bg-white border border-slate-200 rounded-lg p-5 space-y-4"
+          className="xl:col-span-7 bg-white border border-slate-200 rounded-lg p-4 sm:p-5 space-y-4"
         >
-          <div className="flex items-baseline justify-between border-b border-slate-200 pb-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
                 {isBn ? 'ঋণের পরিমাণ ও মেয়াদ' : 'Configure Loan Request'}
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 {isBn ? 'সর্বোচ্চ অনুমোদিত সীমা' : 'Verin-eligible limit'}:{' '}
-                <span className="font-mono text-slate-900">{formatBdt(assessment.recommendedLimitBdt)}</span>
+                <span className="font-mono text-slate-900 whitespace-nowrap">{formatBdt(assessment.recommendedLimitBdt)}</span>
               </p>
             </div>
-            <span className="font-mono text-xs text-emerald-700 font-medium">
+            <span className="font-mono text-xs text-emerald-700 font-medium whitespace-nowrap shrink-0">
               {assessment.indicativeAprPct}% APR · {assessment.riskBand}
             </span>
           </div>
 
           <div>
-            <div className="flex justify-between items-baseline mb-2">
+            <div className="flex justify-between items-baseline gap-2 mb-2">
               <label htmlFor="loan-principal-slider" className="text-xs font-medium text-slate-700">
                 {isBn ? 'প্রয়োজনীয় ঋণের পরিমাণ' : 'Requested Working Capital'}
               </label>
-              <span className="font-mono text-2xl font-semibold tabular-nums text-slate-900">
+              <span className="font-mono text-xl sm:text-2xl font-semibold tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                 {formatBdt(principal)}
               </span>
             </div>
@@ -180,7 +180,7 @@ export function LoanPlanner({
             <p className="text-xs font-medium text-slate-700 mb-2">
               {isBn ? 'পরিশোধের মেয়াদ (মাস)' : 'Repayment Tenor'}
             </p>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {TENOR_OPTIONS.map((months) => (
                 <button
                   key={months}
@@ -229,7 +229,7 @@ export function LoanPlanner({
         </form>
 
         {/* Right 5 Cols: Transparent Repayment & Informal Dadon Comparison */}
-        <section className="xl:col-span-5 bg-white border border-slate-200 rounded-lg p-5 space-y-3.5">
+        <section className="xl:col-span-5 bg-white border border-slate-200 rounded-lg p-4 sm:p-5 space-y-3.5">
           <div className="border-b border-slate-200 pb-3">
             <h2 className="text-base font-semibold text-slate-900">
               {isBn ? 'কিস্তি ও সাশ্রয় হিসাব' : 'Transparent Repayment Summary'}
@@ -240,46 +240,46 @@ export function LoanPlanner({
           </div>
 
           <dl className="divide-y divide-slate-200 text-sm">
-            <div className="py-2 flex justify-between">
+            <div className="py-2 flex justify-between gap-3">
               <dt className="text-slate-600">{isBn ? 'মাসিক কিস্তি (EMI)' : 'Monthly Installment'}</dt>
-              <dd className="font-mono text-lg font-semibold tabular-nums text-slate-900">
+              <dd className="font-mono text-lg font-semibold tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                 {formatBdt(schedule.monthlyInstallmentBdt)}
               </dd>
             </div>
-            <div className="py-2 flex justify-between">
+            <div className="py-2 flex justify-between gap-3">
               <dt className="text-slate-600">{isBn ? 'মোট আসল' : 'Disbursed Principal'}</dt>
-              <dd className="font-mono tabular-nums text-slate-900">
+              <dd className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                 {formatBdt(schedule.principalBdt)}
               </dd>
             </div>
-            <div className="py-2 flex justify-between">
+            <div className="py-2 flex justify-between gap-3">
               <dt className="text-slate-600">
                 {isBn ? 'মোট সুদ' : `Total Bank Interest (${schedule.annualRatePct}% APR)`}
               </dt>
-              <dd className="font-mono tabular-nums text-slate-900">
+              <dd className="font-mono tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                 {formatBdt(schedule.totalInterestBdt)}
               </dd>
             </div>
-            <div className="py-2 flex justify-between">
+            <div className="py-2 flex justify-between gap-3">
               <dt className="text-slate-600">{isBn ? 'মোট পরিশোধযোগ্য' : 'Total Payable'}</dt>
-              <dd className="font-mono font-semibold tabular-nums text-slate-900">
+              <dd className="font-mono font-semibold tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                 {formatBdt(schedule.totalPayableBdt)}
               </dd>
             </div>
           </dl>
 
           <div className="pt-3 border-t border-slate-200 space-y-1.5">
-            <div className="flex justify-between text-xs text-slate-500">
+            <div className="flex justify-between gap-3 text-xs text-slate-500">
               <span>{isBn ? 'মহাজনী দাদন সুদ (মাসিক ৬%)' : 'Informal dadon cost (6%/mo typical)'}</span>
-              <span className="font-mono tabular-nums line-through">
+              <span className="font-mono tabular-nums line-through whitespace-nowrap shrink-0">
                 {formatBdt(schedule.dadonInterestComparisonBdt)}
               </span>
             </div>
-            <div className="flex justify-between items-baseline">
+            <div className="flex justify-between items-baseline gap-3">
               <span className="text-sm font-medium text-emerald-900">
                 {isBn ? 'আপনার নিট সুদ সাশ্রয়' : 'Net Interest Saved via VERIN'}
               </span>
-              <span className="font-mono text-lg font-semibold tabular-nums text-emerald-700">
+              <span className="font-mono text-lg font-semibold tabular-nums text-emerald-700 whitespace-nowrap shrink-0">
                 {formatBdt(schedule.interestSavedVsDadonBdt)}
               </span>
             </div>

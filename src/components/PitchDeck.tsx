@@ -129,18 +129,18 @@ function SlideFrame({
   return (
     <article
       data-slide-number={slideNumber}
-      className="print-slide w-full max-w-[1280px] aspect-[16/9] bg-white border border-slate-200 rounded-lg shadow-xs flex flex-col justify-between px-10 py-7 overflow-hidden"
+      className="print-slide w-full max-w-[1280px] xl:aspect-[16/9] bg-white border border-slate-200 rounded-lg shadow-xs flex flex-col justify-between px-4 sm:px-8 xl:px-10 py-5 sm:py-6 xl:py-7 xl:overflow-hidden"
     >
-      <header className="flex items-center justify-between border-b border-slate-200 pb-2.5 shrink-0">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-2">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span className="inline-flex items-center gap-2 shrink-0">
             <VerinLogo variant="mark" className="w-5 h-5 shrink-0" />
             <span className="font-display text-sm font-bold text-slate-900">VERIN</span>
           </span>
           <span className="text-slate-300" aria-hidden="true">/</span>
-          <span className="text-xs font-bold uppercase text-emerald-800">{sectionLabel}</span>
+          <span className="text-[11px] sm:text-xs font-bold uppercase text-emerald-800 truncate">{sectionLabel}</span>
         </div>
-        <div className="flex items-center gap-3 font-mono text-xs tabular-nums text-slate-600">
+        <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs tabular-nums text-slate-600 shrink-0">
           <span className="font-sans font-semibold text-slate-700">Team 3 Idiots</span>
           <span className="text-slate-300" aria-hidden="true">·</span>
           <span>0{slideNumber} / 07</span>
@@ -149,7 +149,7 @@ function SlideFrame({
 
       <div className="flex-1 py-4 flex flex-col justify-center min-h-0">{children}</div>
 
-      <footer className="flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs text-slate-500 shrink-0">
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5 text-[11px] sm:text-xs text-slate-500 shrink-0">
         <span>Aethermind 2026 · Team 3 Idiots · Project VERIN · Track 2.4 Fintech</span>
         <span className="font-mono text-slate-600">MIT Open Source · UN SDG Target 8.10 (Indicator 8.10.2)</span>
       </footer>
@@ -160,13 +160,13 @@ function SlideFrame({
 function Slide1() {
   return (
     <SlideFrame slideNumber={1} sectionLabel="01 · Executive Summary">
-      <div className="grid grid-cols-12 gap-7 items-center h-full">
-        <div className="col-span-7 flex flex-col justify-between gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-7 items-center h-full">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center gap-3 px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-200">
               <VerinLogo variant="full" className="w-10 h-[58px] shrink-0" />
               <div className="border-l border-slate-200 pl-3">
-                <p className="font-display text-base font-bold text-slate-900">
+                <p className="font-display text-sm sm:text-base font-bold text-slate-900">
                   VERIN · Verified Rin (ঋণ)
                 </p>
                 <p className="text-xs font-medium text-emerald-800">
@@ -184,11 +184,11 @@ function Slide1() {
             </div>
           </div>
 
-          <h1 className="font-display text-[40px] font-bold text-slate-900 leading-[1.12]">
+          <h1 className="font-display text-2xl sm:text-3xl xl:text-[40px] font-bold text-slate-900 leading-[1.12]">
             Turn Daily Shop Cashflows Into Formal Bank Credit.
           </h1>
 
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="rounded-lg border border-red-200 bg-red-50/50 p-3.5">
               <p className="font-mono text-xs font-bold uppercase text-red-800">Problem</p>
               <p className="mt-1 text-sm font-semibold text-slate-900">
@@ -203,27 +203,27 @@ function Slide1() {
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-4 pt-3 border-t border-slate-200">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-slate-200">
             <div>
-              <p className="font-mono text-2xl font-bold tabular-nums text-slate-900">7.2M+</p>
+              <p className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-slate-900">7.2M+</p>
               <p className="text-xs text-slate-600">MSMEs (~34% GDP)</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold tabular-nums text-emerald-700">$2.8B</p>
+              <p className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-emerald-700">$2.8B</p>
               <p className="text-xs text-slate-600">Credit Gap (IFC)</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold tabular-nums text-red-700">14%</p>
+              <p className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-red-700">14%</p>
               <p className="text-xs text-slate-600">Formal Micro-Share</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold tabular-nums text-slate-900">300–900</p>
+              <p className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-slate-900">300–900</p>
               <p className="text-xs text-slate-600">Verin Score</p>
             </div>
           </div>
         </div>
 
-        <div className="col-span-5 h-[490px] rounded-xl overflow-hidden border border-slate-200 relative bg-slate-900">
+        <div className="lg:col-span-5 h-60 sm:h-72 lg:h-[400px] xl:h-[490px] rounded-xl overflow-hidden border border-slate-200 relative bg-slate-900">
           <img
             src="/deck/mudi-dokan.jpg"
             alt="Bangladeshi mudi dokan neighborhood shopkeeper"
@@ -256,14 +256,14 @@ function Slide2() {
   return (
     <SlideFrame slideNumber={2} sectionLabel="02 · The Problem (30% Rubric)">
       <div className="space-y-4">
-        <h2 className="font-display text-[32px] font-bold leading-tight text-slate-900">
+        <h2 className="font-display text-xl sm:text-2xl xl:text-[32px] font-bold leading-tight text-slate-900">
           86% of Bank Credit Skips Small Shopkeepers
         </h2>
 
-        <div className="grid grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-stretch">
           {/* Left: Visual Photo + Cost Shock Comparison */}
-          <div className="col-span-5 flex flex-col justify-between gap-4">
-            <div className="h-[260px] rounded-xl overflow-hidden border border-slate-200 relative bg-slate-900">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div className="h-52 sm:h-60 xl:h-[260px] rounded-xl overflow-hidden border border-slate-200 relative bg-slate-900">
               <img
                 src="/deck/paper-khata.jpg"
                 alt="Paper khata ledger and mobile phone on shop counter"
@@ -284,26 +284,26 @@ function Slide2() {
 
             {/* 6-Month Interest Cost Shock Visual */}
             <div className="rounded-xl border border-red-200 bg-red-50/50 p-4 space-y-2.5">
-              <div className="flex justify-between items-baseline">
+              <div className="flex flex-wrap justify-between items-baseline gap-2">
                 <span className="font-mono text-xs font-bold uppercase text-red-900">
                   Cost on ৳30,000 Restock (6 Mo)
                 </span>
-                <span className="font-mono text-xs font-bold text-emerald-800">90% Penalty</span>
+                <span className="font-mono text-xs font-bold text-emerald-800 whitespace-nowrap">90% Cost Saved</span>
               </div>
               <div className="space-y-2 text-xs font-semibold">
                 <div className="space-y-1">
-                  <div className="flex justify-between text-red-900">
+                  <div className="flex justify-between gap-2 text-red-900">
                     <span>Informal Dadon (72% APR)</span>
-                    <span className="font-mono">৳10,800 interest</span>
+                    <span className="font-mono whitespace-nowrap">৳10,800 interest</span>
                   </div>
                   <div className="h-3 bg-red-100 rounded-sm overflow-hidden">
                     <div className="h-full bg-red-600 w-full" />
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex justify-between text-emerald-900">
+                  <div className="flex justify-between gap-2 text-emerald-900">
                     <span>Bank Line via VERIN (12% APR)</span>
-                    <span className="font-mono">৳1,059 interest</span>
+                    <span className="font-mono whitespace-nowrap">৳1,059 interest</span>
                   </div>
                   <div className="h-3 bg-emerald-100 rounded-sm overflow-hidden">
                     <div className="h-full bg-emerald-700 w-[10%]" />
@@ -314,19 +314,19 @@ function Slide2() {
           </div>
 
           {/* Right: Visual Credit Gap Chart + 3 Short Chips */}
-          <div className="col-span-7 flex flex-col justify-between gap-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900">
                   Bangladesh MSME Financing Gap ($2.8B · IFC)
                 </h3>
                 <span className="font-mono text-xs text-slate-500">LightCastle / SME Foundation</span>
               </div>
               {PROBLEM_BARS.map((bar) => (
                 <div key={bar.label} className="space-y-1.5">
-                  <div className="flex justify-between text-sm font-semibold">
+                  <div className="flex justify-between gap-2 text-xs sm:text-sm font-semibold">
                     <span className="text-slate-800">{bar.label}</span>
-                    <span className={`font-mono font-bold tabular-nums ${bar.valColor}`}>{bar.pct}</span>
+                    <span className={`font-mono font-bold tabular-nums whitespace-nowrap ${bar.valColor}`}>{bar.pct}</span>
                   </div>
                   <div className="h-4 w-full bg-slate-100 rounded-sm overflow-hidden">
                     <div className={`h-full ${bar.color}`} style={{ width: bar.width }} />
@@ -335,7 +335,7 @@ function Slide2() {
               ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <p className="font-mono text-xs font-bold text-emerald-800">01 · INVISIBLE</p>
                 <p className="mt-1.5 text-base font-bold text-slate-900">Paper Khatas</p>
@@ -363,13 +363,13 @@ function Slide3() {
   return (
     <SlideFrame slideNumber={3} sectionLabel="03 · Market & Competition (25% Rubric)">
       <div className="space-y-4">
-        <h2 className="font-display text-[32px] font-bold leading-tight text-slate-900">
+        <h2 className="font-display text-xl sm:text-2xl xl:text-[32px] font-bold leading-tight text-slate-900">
           45% Mobile Money Penetration Unlocks 2.4M Merchants
         </h2>
 
-        <div className="grid grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-stretch">
           {/* Left: Visual NFIS Bars + TAM/SAM/SOM */}
-          <div className="col-span-5 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
             <div className="rounded-xl border border-slate-200 p-4 space-y-3">
               <p className="font-mono text-xs font-bold uppercase text-slate-600">
                 Bangladesh Bank NFIS · Adult Access Gap
@@ -381,9 +381,9 @@ function Slide3() {
                 { label: 'Women MSMEs Funded Today', pct: '<10%', w: '10%', cls: 'bg-red-600', txt: 'text-red-700' },
               ].map((item) => (
                 <div key={item.label} className="space-y-1">
-                  <div className="flex justify-between text-xs font-semibold">
+                  <div className="flex justify-between gap-2 text-xs font-semibold">
                     <span className="text-slate-800">{item.label}</span>
-                    <span className={`font-mono font-bold ${item.txt}`}>{item.pct}</span>
+                    <span className={`font-mono font-bold whitespace-nowrap ${item.txt}`}>{item.pct}</span>
                   </div>
                   <div className="h-2.5 bg-slate-100 rounded-sm overflow-hidden">
                     <div className={`h-full ${item.cls}`} style={{ width: item.w }} />
@@ -395,55 +395,57 @@ function Slide3() {
             <div className="grid grid-cols-3 gap-2.5">
               <div className="rounded-lg border border-slate-200 p-3">
                 <p className="font-mono text-[11px] text-slate-500">TAM</p>
-                <p className="font-mono text-lg font-bold text-slate-900">7.2M+</p>
+                <p className="font-mono text-base sm:text-lg font-bold text-slate-900">7.2M+</p>
                 <p className="text-xs text-slate-600">All MSMEs</p>
               </div>
               <div className="rounded-lg border border-slate-200 p-3">
                 <p className="font-mono text-[11px] text-slate-500">SAM</p>
-                <p className="font-mono text-lg font-bold text-slate-900">2.4M</p>
+                <p className="font-mono text-base sm:text-lg font-bold text-slate-900">2.4M</p>
                 <p className="text-xs text-slate-600">MFS-Active</p>
               </div>
               <div className="rounded-lg border border-emerald-300 bg-emerald-50/60 p-3">
                 <p className="font-mono text-[11px] font-bold text-emerald-800">SOM (Yr 2)</p>
-                <p className="font-mono text-lg font-bold text-emerald-800">75K</p>
+                <p className="font-mono text-base sm:text-lg font-bold text-emerald-800">75K</p>
                 <p className="text-xs text-slate-700">Target Shops</p>
               </div>
             </div>
           </div>
 
           {/* Right: Clean Icon Checkmark Matrix */}
-          <div className="col-span-7 rounded-xl border border-slate-200 p-5 flex flex-col justify-center">
+          <div className="lg:col-span-7 rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-center min-w-0">
             <p className="font-mono text-xs font-bold uppercase text-slate-600 mb-3">
               Competitive Matrix · Why Open Multi-Bank Wins
             </p>
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b-2 border-slate-200 text-xs text-slate-600">
-                  <th className="py-2 pr-2 font-semibold">Option</th>
-                  <th className="py-2 px-2 text-center font-semibold">Zero Collat.</th>
-                  <th className="py-2 px-2 text-center font-semibold">Anti-Fake</th>
-                  <th className="py-2 px-2 text-center font-semibold">SHAP Explain</th>
-                  <th className="py-2 px-2 text-center font-semibold">Open API</th>
-                  <th className="py-2 pl-2 font-semibold">Limitation / Edge</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {COMP_MATRIX.map((r) => (
-                  <tr key={r.name} className={r.highlight ? 'bg-emerald-50/70' : ''}>
-                    <td className={`py-3 pr-2 font-bold ${r.highlight ? 'text-emerald-950' : 'text-slate-900'}`}>
-                      {r.name}
-                    </td>
-                    <td className="py-3 px-2 text-center"><BoolCell ok={r.noCollat} highlight={r.highlight} /></td>
-                    <td className="py-3 px-2 text-center"><BoolCell ok={r.antiFake} highlight={r.highlight} /></td>
-                    <td className="py-3 px-2 text-center"><BoolCell ok={r.explainable} highlight={r.highlight} /></td>
-                    <td className="py-3 px-2 text-center"><BoolCell ok={r.openApi} highlight={r.highlight} /></td>
-                    <td className={`py-3 pl-2 text-xs font-medium ${r.bad ? 'text-red-700' : r.highlight ? 'text-emerald-900 font-bold' : 'text-slate-600'}`}>
-                      {r.note}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] xl:min-w-0 text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b-2 border-slate-200 text-xs text-slate-600">
+                    <th className="py-2 pr-2 font-semibold">Option</th>
+                    <th className="py-2 px-2 text-center font-semibold">Zero Collat.</th>
+                    <th className="py-2 px-2 text-center font-semibold">Anti-Fake</th>
+                    <th className="py-2 px-2 text-center font-semibold">SHAP Explain</th>
+                    <th className="py-2 px-2 text-center font-semibold">Open API</th>
+                    <th className="py-2 pl-2 font-semibold">Limitation / Edge</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {COMP_MATRIX.map((r) => (
+                    <tr key={r.name} className={r.highlight ? 'bg-emerald-50/70' : ''}>
+                      <td className={`py-3 pr-2 font-bold whitespace-nowrap ${r.highlight ? 'text-emerald-950' : 'text-slate-900'}`}>
+                        {r.name}
+                      </td>
+                      <td className="py-3 px-2 text-center"><BoolCell ok={r.noCollat} highlight={r.highlight} /></td>
+                      <td className="py-3 px-2 text-center"><BoolCell ok={r.antiFake} highlight={r.highlight} /></td>
+                      <td className="py-3 px-2 text-center"><BoolCell ok={r.explainable} highlight={r.highlight} /></td>
+                      <td className="py-3 px-2 text-center"><BoolCell ok={r.openApi} highlight={r.highlight} /></td>
+                      <td className={`py-3 pl-2 text-xs font-medium whitespace-nowrap ${r.bad ? 'text-red-700' : r.highlight ? 'text-emerald-900 font-bold' : 'text-slate-600'}`}>
+                        {r.note}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -455,12 +457,12 @@ function Slide4() {
   return (
     <SlideFrame slideNumber={4} sectionLabel="04 · Solution & Live Prototype (30% + 15% Rubric)">
       <div className="space-y-4">
-        <h2 className="font-display text-[32px] font-bold leading-tight text-slate-900">
+        <h2 className="font-display text-xl sm:text-2xl xl:text-[32px] font-bold leading-tight text-slate-900">
           3-Tap Halkhata to 5-Minute Bank Approval
         </h2>
 
         {/* Visual 4-Step Product Loop */}
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {[
             { num: '01', title: '3-Tap Halkhata', sub: 'Free EN/বাংলা sales log', icon: Smartphone },
             { num: '02', title: 'MFS + Bill Sync', sub: 'bKash, Nagad & DESCO', icon: Link2 },
@@ -487,30 +489,30 @@ function Slide4() {
           })}
         </div>
 
-        <div className="grid grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-stretch">
           {/* Left: Live Vector UI Prototype Preview */}
-          <div className="col-span-7 rounded-xl border border-slate-300 bg-white p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div className="lg:col-span-7 rounded-xl border border-slate-300 bg-white p-4 sm:p-5 flex flex-col justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div>
                 <p className="font-mono text-xs text-slate-500">LIVE PROTOTYPE · BANK DOSSIER</p>
-                <p className="text-base font-bold text-slate-900">Md. Abdur Rahim (Mirpur Mudi Dokan)</p>
+                <p className="text-sm sm:text-base font-bold text-slate-900">Md. Abdur Rahim (Mirpur Mudi Dokan)</p>
               </div>
-              <span className="px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-mono text-xs font-bold text-emerald-800">
+              <span className="px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-mono text-xs font-bold text-emerald-800 whitespace-nowrap">
                 Eligible ৳54,000 · Clean
               </span>
             </div>
 
-            <div className="mt-4 grid grid-cols-12 gap-5 items-center">
-              <div className="col-span-5 flex flex-col items-center border-r border-slate-200 pr-4">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <div className="sm:col-span-5 flex flex-col items-center sm:border-r border-slate-200 sm:pr-4">
                 <div className="w-[180px]">
                   <ScoreArcGauge score={809} riskBand="Tier A" />
                 </div>
-                <p className="mt-1 font-mono text-xs font-bold text-emerald-800">
+                <p className="mt-1 font-mono text-xs font-bold text-emerald-800 whitespace-nowrap">
                   12-Mo PD: 2.3% · 10.5% APR
                 </p>
               </div>
 
-              <div className="col-span-7 space-y-2.5 text-xs">
+              <div className="sm:col-span-7 space-y-2.5 text-xs">
                 {[
                   { k: 'Halkhata Consistency (86/90d)', v: '+76', w: '88%' },
                   { k: 'Baki Collection (91%)', v: '+56', w: '68%' },
@@ -518,9 +520,9 @@ function Slide4() {
                   { k: 'MFS Velocity & Turnover', v: '+64', w: '76%' },
                 ].map((f) => (
                   <div key={f.k} className="space-y-1">
-                    <div className="flex justify-between font-semibold text-slate-800">
+                    <div className="flex justify-between gap-2 font-semibold text-slate-800">
                       <span>{f.k}</span>
-                      <span className="font-mono text-emerald-700">{f.v} pts</span>
+                      <span className="font-mono text-emerald-700 whitespace-nowrap shrink-0">{f.v} pts</span>
                     </div>
                     <div className="h-2 bg-slate-100 rounded-sm overflow-hidden">
                       <div className="h-full bg-emerald-700" style={{ width: f.w }} />
@@ -532,15 +534,15 @@ function Slide4() {
           </div>
 
           {/* Right: Bold Before -> After Value Delta */}
-          <div className="col-span-5 rounded-xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 flex flex-col justify-between gap-3">
             <p className="font-mono text-xs font-bold uppercase text-slate-600">
               Before vs. With VERIN
             </p>
             <div className="space-y-3 my-auto">
               {BEFORE_AFTER.map((row) => (
-                <div key={row.label} className="rounded-lg bg-white border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div key={row.label} className="rounded-lg bg-white border border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-slate-600">{row.label}</span>
-                  <div className="flex items-center gap-2 font-mono text-sm">
+                  <div className="flex items-center gap-2 font-mono text-xs sm:text-sm whitespace-nowrap">
                     <span className="text-red-700 line-through text-xs">{row.before}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
                     <span className="font-bold text-emerald-800">{row.after}</span>
@@ -558,19 +560,19 @@ function Slide4() {
 function Slide5() {
   return (
     <SlideFrame slideNumber={5} sectionLabel="05 · Technical Architecture (15% Rubric)">
-      <div className="space-y-5">
-        <h2 className="font-display text-[32px] font-bold leading-tight text-slate-900">
+      <div className="space-y-4 sm:space-y-5">
+        <h2 className="font-display text-xl sm:text-2xl xl:text-[32px] font-bold leading-tight text-slate-900">
           Tabular ML &amp; Anti-Fraud Math — Zero Prompt Wrappers
         </h2>
 
         {/* Visual Flow Diagram */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {PIPELINE.map((node) => {
             const Icon = node.icon;
             return (
               <div
                 key={node.step}
-                className={`rounded-xl border p-5 space-y-2.5 ${
+                className={`rounded-xl border p-4 sm:p-5 space-y-2.5 ${
                   node.accent ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-slate-50/60'
                 }`}
               >
@@ -578,15 +580,15 @@ function Slide5() {
                   <span className="font-mono text-xs font-bold text-emerald-800">{node.step}</span>
                   <Icon className={`w-5 h-5 ${node.accent ? 'text-emerald-700' : 'text-slate-600'}`} />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">{node.title}</h3>
-                <p className="text-sm text-slate-700">{node.sub}</p>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">{node.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-700">{node.sub}</p>
               </div>
             );
           })}
         </div>
 
         {/* 3 Crisp Pillars + Stack Bar */}
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
           <div className="rounded-xl border border-slate-200 p-4">
             <p className="font-mono text-xs font-bold text-amber-800">FAKE-SALES DEFENSE</p>
             <p className="mt-1 text-base font-bold text-slate-900">Benford&apos;s Law + Burst Audit</p>
@@ -604,7 +606,7 @@ function Slide5() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-2 font-mono font-semibold text-slate-800">
             <span className="px-2.5 py-1 rounded bg-white border border-slate-200">React 19 + TS</span>
             <span className="px-2.5 py-1 rounded bg-white border border-slate-200">FastAPI</span>
@@ -625,17 +627,17 @@ function Slide6() {
   return (
     <SlideFrame slideNumber={6} sectionLabel="06 · Business Model & Lean Canvas (20% Rubric)">
       <div className="space-y-4">
-        <h2 className="font-display text-[32px] font-bold leading-tight text-slate-900">
+        <h2 className="font-display text-xl sm:text-2xl xl:text-[32px] font-bold leading-tight text-slate-900">
           Merchants Pay ৳0 · Banks Fund 6.4x LTV:CAC
         </h2>
 
         {/* Visual B2B2C Economics & LTV:CAC Chart */}
-        <div className="grid grid-cols-12 gap-5 items-stretch">
-          <div className="col-span-7 rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 flex flex-col justify-between gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-7 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 sm:p-5 flex flex-col justify-between gap-4">
             <p className="font-mono text-xs font-bold uppercase text-emerald-900">
               B2B2C Revenue Engine (Paid by Banks &amp; MFIs)
             </p>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
               <div className="rounded-lg bg-white border border-emerald-200 p-3.5">
                 <p className="font-mono text-2xl font-bold text-slate-900">৳45</p>
                 <p className="text-xs font-semibold text-slate-700 mt-1">Per Scored Dossier API</p>
@@ -654,25 +656,25 @@ function Slide6() {
             </p>
           </div>
 
-          <div className="col-span-5 rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-3">
-            <div className="flex justify-between items-baseline">
+          <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div className="flex justify-between items-baseline gap-2">
               <p className="font-mono text-xs font-bold uppercase text-slate-600">Unit Economics</p>
-              <span className="font-mono text-xl font-bold text-emerald-700">6.4x LTV:CAC</span>
+              <span className="font-mono text-lg sm:text-xl font-bold text-emerald-700 whitespace-nowrap">6.4x LTV:CAC</span>
             </div>
             <div className="space-y-2.5 text-xs font-semibold">
               <div className="space-y-1">
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span className="text-slate-700">Yr-1 Revenue / Funded Merchant (1.8x)</span>
-                  <span className="font-mono text-emerald-800">৳765</span>
+                  <span className="font-mono text-emerald-800 whitespace-nowrap">৳765</span>
                 </div>
                 <div className="h-3.5 bg-slate-100 rounded-sm overflow-hidden">
                   <div className="h-full bg-emerald-700 w-full" />
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span className="text-slate-700">Organic Merchant CAC</span>
-                  <span className="font-mono text-slate-900">৳120</span>
+                  <span className="font-mono text-slate-900 whitespace-nowrap">৳120</span>
                 </div>
                 <div className="h-3.5 bg-slate-100 rounded-sm overflow-hidden">
                   <div className="h-full bg-slate-800 w-[16%]" />
@@ -686,7 +688,7 @@ function Slide6() {
         </div>
 
         {/* Clean 4-Card Lean Canvas */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {[
             { k: 'PAYERS (B2B)', v: 'Commercial Banks & MRA MFIs' },
             { k: 'USERS (B2C)', v: 'Mudi Dokans, Vendors & Tailors' },
@@ -707,13 +709,13 @@ function Slide6() {
 function Slide7() {
   return (
     <SlideFrame slideNumber={7} sectionLabel="07 · UN SDG 8.10 Impact & Roadmap (10% Rubric)">
-      <div className="grid grid-cols-12 gap-6 items-stretch h-full">
-        <div className="col-span-7 flex flex-col justify-between gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-stretch h-full">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
           <div>
             <span className="inline-block px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 font-mono text-xs font-bold text-emerald-800">
               UN SDG Target 8.10 · Indicators 8.10.2 &amp; 8.10.1
             </span>
-            <h2 className="mt-2 font-display text-[30px] font-bold leading-tight text-slate-900">
+            <h2 className="mt-2 font-display text-xl sm:text-2xl xl:text-[30px] font-bold leading-tight text-slate-900">
               Turning 45% Mobile Money Into Formal Bank Credit
             </h2>
             <p className="mt-1 text-sm text-slate-700">
@@ -721,7 +723,7 @@ function Slide7() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {[
               { val: '≥ 85%', lbl: 'First-time zero-CIB borrowers', accent: true },
               { val: '+18–25%', lbl: '90-day shop turnover lift' },
@@ -742,7 +744,7 @@ function Slide7() {
             ))}
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-2 border-t border-slate-200 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200 text-xs">
             <div>
               <p className="font-mono font-bold text-emerald-800">DEC 11–20</p>
               <p className="font-bold text-slate-900 mt-0.5">Live ML + OCR MVP</p>
@@ -758,7 +760,7 @@ function Slide7() {
           </div>
         </div>
 
-        <div className="col-span-5 h-[490px] rounded-xl overflow-hidden border border-slate-200 relative bg-slate-900">
+        <div className="lg:col-span-5 h-60 sm:h-72 lg:h-[400px] xl:h-[490px] rounded-xl overflow-hidden border border-slate-200 relative bg-slate-900">
           <img
             src="/deck/dhaka-scale.jpg"
             alt="Dhaka markets and commercial banking district skyline"
@@ -858,20 +860,20 @@ export function PitchDeck() {
         </div>
       </header>
 
-      <main className="no-print px-4 sm:px-8 py-8 flex flex-col items-center gap-6 overflow-x-hidden">
+      <main className="no-print px-3.5 sm:px-8 py-5 sm:py-8 flex flex-col items-center gap-4 sm:gap-6 overflow-x-hidden">
         {!viewAll ? (
           <>
             <nav
               aria-label="Slide selector"
-              className="w-full max-w-[1280px] flex flex-wrap items-center justify-between gap-3"
+              className="w-full max-w-[1280px] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3"
             >
-              <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-md overflow-x-auto max-w-full">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-white border border-slate-200 rounded-md w-full sm:w-auto">
                 {SLIDES_META.map((meta, idx) => (
                   <button
                     key={meta.number}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded transition-colors duration-100 whitespace-nowrap ${
+                    className={`px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded transition-colors duration-100 whitespace-nowrap ${
                       activeIndex === idx
                         ? 'bg-emerald-700 text-white'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -882,7 +884,7 @@ export function PitchDeck() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
@@ -907,12 +909,12 @@ export function PitchDeck() {
               </div>
             </nav>
 
-            <div className="w-full max-w-[1280px] overflow-x-auto">
-              <div className="min-w-[960px] lg:min-w-0">{slides[activeIndex]}</div>
+            <div className="w-full max-w-[1280px] flex flex-col items-center">
+              {slides[activeIndex]}
             </div>
 
             {showNotes && (
-              <section className="w-full max-w-[1280px] bg-white border border-slate-200 rounded-lg p-5">
+              <section className="w-full max-w-[1280px] bg-white border border-slate-200 rounded-lg p-4 sm:p-5">
                 <p className="text-xs font-semibold text-slate-500">
                   Speaker Note · Slide 0{currentMeta.number} ({currentMeta.rubricTag})
                 </p>
@@ -923,9 +925,9 @@ export function PitchDeck() {
             )}
           </>
         ) : (
-          <div className="w-full max-w-[1280px] overflow-x-auto flex flex-col gap-8">
+          <div className="w-full max-w-[1280px] flex flex-col gap-6 sm:gap-8">
             {slides.map((slide, idx) => (
-              <div key={idx} className="min-w-[960px] lg:min-w-0 flex flex-col items-center">
+              <div key={idx} className="w-full flex flex-col items-center">
                 {slide}
               </div>
             ))}

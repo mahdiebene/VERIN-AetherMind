@@ -54,16 +54,36 @@ export function CreditDossier({
   return (
     <div className="space-y-3">
       {/* Top Dossier Navigation & Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onBackToQueue}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Queue</span>
-          </button>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={onBackToQueue}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Queue</span>
+            </button>
+
+            <div className="sm:hidden flex items-center gap-1.5 min-w-0 flex-1 justify-end">
+              <label htmlFor="dossier-merchant-select-mobile" className="sr-only">
+                Switch Dossier
+              </label>
+              <select
+                id="dossier-merchant-select-mobile"
+                value={merchant.id}
+                onChange={(e) => onSelectMerchant(e.target.value)}
+                className="max-w-[190px] w-full px-2.5 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-800 focus:border-emerald-700 focus:outline-none truncate"
+              >
+                {merchants.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.ownerName} ({m.district})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-slate-900">
               {merchant.ownerName}
@@ -78,7 +98,7 @@ export function CreditDossier({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="hidden sm:flex items-center gap-2">
           <label htmlFor="dossier-merchant-select" className="text-xs font-medium text-slate-500 whitespace-nowrap">
             Switch Dossier
           </label>
@@ -114,9 +134,9 @@ export function CreditDossier({
       )}
 
       {/* Primary Score Gauge & Offer Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-12 bg-white border border-slate-200 rounded-lg divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-        <div className="p-3 lg:col-span-4 flex items-center gap-3">
-          <div className="w-[144px] shrink-0">
+      <div className="grid grid-cols-2 lg:grid-cols-12 gap-px bg-slate-200 border border-slate-200 rounded-lg overflow-hidden">
+        <div className="col-span-2 lg:col-span-4 bg-white p-3.5 sm:p-4 flex items-center gap-3">
+          <div className="w-[132px] sm:w-[144px] shrink-0">
             <ScoreArcGauge
               score={simAssessment.score}
               previousScore={isSimulating ? actualAssessment.score : undefined}
@@ -152,27 +172,28 @@ export function CreditDossier({
           </div>
         </div>
 
-        <div className="p-3 lg:col-span-3 flex flex-col justify-center">
+        <div className="col-span-1 lg:col-span-3 bg-white p-3 sm:p-4 flex flex-col justify-center">
           <p className="text-xs font-medium text-slate-500">Recommended Credit Cap</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
+          <p className="mt-1 font-mono text-lg sm:text-xl xl:text-2xl font-semibold tabular-nums text-emerald-700 whitespace-nowrap">
             {formatBdt(simAssessment.recommendedLimitBdt)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
-            Requested {formatBdt(merchant.loanApplication.requestedAmountBdt)} · {merchant.loanApplication.tenorMonths} mo
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums">
+            <span className="sm:hidden">Req</span>
+            <span className="hidden sm:inline">Requested</span> {formatBdt(merchant.loanApplication.requestedAmountBdt)} · {merchant.loanApplication.tenorMonths} mo
           </p>
         </div>
 
-        <div className="p-3 lg:col-span-2 flex flex-col justify-center">
+        <div className="col-span-1 lg:col-span-2 bg-white p-3 sm:p-4 flex flex-col justify-center">
           <p className="text-xs font-medium text-slate-500">12-Mo Default Risk</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-1 font-mono text-lg sm:text-xl xl:text-2xl font-semibold tabular-nums text-slate-900 whitespace-nowrap">
             {simAssessment.defaultProbabilityPct}%
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums">
             {simAssessment.indicativeAprPct}% APR
           </p>
         </div>
 
-        <div className="p-3 lg:col-span-3 flex flex-col justify-center">
+        <div className="col-span-2 lg:col-span-3 bg-white p-3.5 sm:p-4 flex flex-col justify-center">
           <p className="text-xs font-medium text-slate-500">Data Integrity Audit</p>
           <p
             className={`mt-1 text-sm font-semibold flex items-center gap-1.5 ${
@@ -229,7 +250,7 @@ export function CreditDossier({
           </section>
 
           <section className="bg-white border border-slate-200 rounded-lg">
-            <div className="px-6 py-4 border-b border-slate-200">
+            <div className="px-4 sm:px-6 py-4 border-b border-slate-200">
               <h2 className="text-base font-semibold text-slate-900">
                 Cross-Verified Alternative Data Sources
               </h2>
@@ -239,7 +260,7 @@ export function CreditDossier({
             </div>
             <div className="divide-y divide-slate-200">
               {merchant.evidenceSources.map((src) => (
-                <div key={src.id} className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div key={src.id} className="px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="text-sm font-medium text-slate-900">
                       {src.provider}
@@ -248,7 +269,7 @@ export function CreditDossier({
                     </div>
                     <p className="text-xs text-slate-600 mt-1">{src.summary}</p>
                   </div>
-                  <div className="text-right shrink-0">
+                  <div className="flex sm:block items-center justify-between sm:text-right shrink-0 pt-1 sm:pt-0">
                     <span
                       className={`text-xs font-semibold ${
                         src.status === 'Verified'
@@ -260,7 +281,7 @@ export function CreditDossier({
                     >
                       {src.status}
                     </span>
-                    <span className="block font-mono text-xs text-slate-400 mt-0.5">
+                    <span className="block font-mono text-xs text-slate-400 sm:mt-0.5">
                       {src.verifiedDate}
                     </span>
                   </div>
@@ -407,12 +428,12 @@ export function CreditDossier({
             </div>
           </section>
 
-          <section className="bg-white border border-slate-200 rounded-lg p-3.5 space-y-2">
-            <div className="flex items-center justify-between">
+          <section className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-sm font-semibold text-slate-900">
                 Underwriter Credit Decision
               </h2>
-              <span className="text-xs font-medium text-slate-600">
+              <span className="text-xs font-medium text-slate-600 whitespace-nowrap">
                 Current: <strong className="text-slate-900">{merchant.reviewStatus}</strong>
               </span>
             </div>

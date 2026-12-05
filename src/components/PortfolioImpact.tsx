@@ -44,36 +44,36 @@ export function PortfolioImpact({ merchants }: PortfolioImpactProps) {
       </div>
 
       {/* SDG 8.10 KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 bg-white border border-slate-200 rounded-lg divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-        <div className="p-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">Working Capital Eligible</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-emerald-700 whitespace-nowrap">
             {formatBdt(totalFormalUnlocked)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500">
             {zeroCibCount} of {merchants.length} previously zero-CIB
           </p>
         </div>
-        <div className="p-4">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">Projected Annual Turnover Lift</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-slate-900 whitespace-nowrap">
             {formatBdt(totalOutputLift)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">18% inventory restock velocity model</p>
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500">18% inventory restock velocity model</p>
         </div>
-        <div className="p-4">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">Interest Saved vs. Dadon</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-slate-900 whitespace-nowrap">
             {formatBdt(totalDadonSaved)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">Compared to 6%/mo informal credit</p>
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500">Compared to 6%/mo informal credit</p>
         </div>
-        <div className="p-4">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">Women-Led Enterprises</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-slate-900 whitespace-nowrap">
             {Math.round((womenLedCount / Math.max(1, merchants.length)) * 100)}%
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500">
             {womenLedCount} of {merchants.length} active dossiers
           </p>
         </div>
@@ -88,7 +88,7 @@ export function PortfolioImpact({ merchants }: PortfolioImpactProps) {
 
       {/* Macro Context & Table */}
       <section className="bg-white border border-slate-200 rounded-lg">
-        <div className="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
               Enterprise-Level Economic Contribution Breakdown
@@ -102,7 +102,48 @@ export function PortfolioImpact({ merchants }: PortfolioImpactProps) {
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Enterprise Cards */}
+        <div className="md:hidden divide-y divide-slate-200">
+          {rows.map(({ merchant, assessment, schedule, projectedAnnualOutputLift }) => (
+            <div key={merchant.id} className="p-4 space-y-2.5">
+              <div>
+                <div className="font-semibold text-sm text-slate-900">{merchant.shopName}</div>
+                <div className="text-xs text-slate-500 mt-0.5">
+                  {merchant.ownerName} · {merchant.district} · {merchant.businessType}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 text-xs">
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Baseline Monthly Sales</span>
+                  <span className="font-mono font-medium tabular-nums text-slate-900 whitespace-nowrap">
+                    {formatBdt(merchant.scoringInputs.monthlyGrossSalesBdt)}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Eligible Working Capital</span>
+                  <span className="font-mono font-semibold tabular-nums text-emerald-700 whitespace-nowrap">
+                    {formatBdt(assessment.recommendedLimitBdt)}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Est. Dadon Interest Saved</span>
+                  <span className="font-mono font-medium tabular-nums text-slate-900 whitespace-nowrap">
+                    {formatBdt(schedule.interestSavedVsDadonBdt)}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Projected Annual Lift</span>
+                  <span className="font-mono font-semibold tabular-nums text-slate-900 whitespace-nowrap">
+                    {formatBdt(projectedAnnualOutputLift)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">

@@ -167,7 +167,7 @@ export function ShapWaterfallChart({
   return (
     <div className="space-y-2.5">
       {/* Bridge Equation Pill Strip */}
-      <div className="grid grid-cols-4 gap-2 bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5 text-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 border border-slate-200 rounded-md px-3 py-2 text-xs">
         <div>
           <span className="text-[11px] text-slate-500 block">Baseline</span>
           <span className="font-mono font-semibold text-slate-800 tabular-nums">{baselineScore}</span>
@@ -186,14 +186,19 @@ export function ShapWaterfallChart({
             {negativeSum}
           </span>
         </div>
-        <div className="text-right">
+        <div className="sm:text-right">
           <span className="text-[11px] text-slate-500 block">Final Score</span>
           <span className="font-mono font-bold text-slate-900 tabular-nums">{finalScore}</span>
         </div>
       </div>
 
       {/* Axis Header */}
-      <div className="grid grid-cols-12 items-center text-[11px] font-mono text-slate-400 px-1">
+      <div className="flex sm:hidden items-center justify-between text-[10px] font-mono text-slate-400 px-0.5">
+        <span>-110</span>
+        <span className="text-slate-600 font-medium">0 (Baseline)</span>
+        <span>+110</span>
+      </div>
+      <div className="hidden sm:grid grid-cols-12 items-center text-[11px] font-mono text-slate-400 px-1">
         <span className="col-span-5">Behavioral Feature</span>
         <div className="col-span-5 flex justify-between px-1">
           <span>-110</span>
@@ -204,19 +209,28 @@ export function ShapWaterfallChart({
       </div>
 
       {/* Diverging Tornado Rows */}
-      <div className="space-y-1.5">
+      <div className="space-y-2.5 sm:space-y-1.5">
         {factors.map((factor) => {
           const isPositive = factor.points >= 0;
           const pct = Math.min(50, Math.max(3, (Math.abs(factor.points) / maxAbs) * 50));
 
           return (
-            <div key={factor.id} className="grid grid-cols-12 items-center gap-2">
-              <div className="col-span-5 min-w-0 pr-1">
-                <div className="text-xs font-medium text-slate-900 truncate">{factor.label}</div>
-                <div className="text-[11px] text-slate-500 truncate">{factor.detail}</div>
+            <div key={factor.id} className="space-y-1 sm:space-y-0 sm:grid sm:grid-cols-12 sm:items-center sm:gap-2">
+              <div className="flex items-start justify-between gap-2 sm:block sm:col-span-5 min-w-0 sm:pr-1">
+                <div className="min-w-0">
+                  <div className="text-xs font-medium text-slate-900 sm:truncate">{factor.label}</div>
+                  <div className="text-[11px] text-slate-500 sm:truncate">{factor.detail}</div>
+                </div>
+                <span
+                  className={`sm:hidden font-mono text-xs font-semibold tabular-nums whitespace-nowrap shrink-0 ${
+                    isPositive ? 'text-emerald-700' : 'text-red-700'
+                  }`}
+                >
+                  {isPositive ? `+${factor.points}` : factor.points} pts
+                </span>
               </div>
 
-              <div className="col-span-5 relative h-4 bg-slate-100 rounded-sm overflow-hidden flex items-center">
+              <div className="sm:col-span-5 relative h-3.5 sm:h-4 bg-slate-100 rounded-sm overflow-hidden flex items-center">
                 {/* Zero Centerline */}
                 <div
                   className="absolute top-0 bottom-0 left-1/2 w-px bg-slate-400/70 z-10"
@@ -236,7 +250,7 @@ export function ShapWaterfallChart({
               </div>
 
               <div
-                className={`col-span-2 text-right font-mono text-xs font-semibold tabular-nums whitespace-nowrap ${
+                className={`hidden sm:block sm:col-span-2 text-right font-mono text-xs font-semibold tabular-nums whitespace-nowrap ${
                   isPositive ? 'text-emerald-700' : 'text-red-700'
                 }`}
               >
@@ -474,7 +488,7 @@ export function QueuePortfolioCharts({ items }: QueuePortfolioChartsProps) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
       {/* Left 7 Cols: Applicant Score Spectrum */}
       <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-4">
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
               Portfolio Score Spectrum (300–900)
@@ -483,7 +497,7 @@ export function QueuePortfolioCharts({ items }: QueuePortfolioChartsProps) {
               Instant visual separation of Tier A/B borrowers vs. anti-gaming flags
             </p>
           </div>
-          <span className="font-mono text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+          <span className="font-mono text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded whitespace-nowrap shrink-0">
             Tier A ≥ 740
           </span>
         </div>
@@ -499,11 +513,11 @@ export function QueuePortfolioCharts({ items }: QueuePortfolioChartsProps) {
               : 'bg-slate-600';
 
             return (
-              <div key={merchant.id} className="grid grid-cols-12 items-center gap-2 text-xs">
-                <div className="col-span-4 truncate font-medium text-slate-800">
+              <div key={merchant.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)_auto] sm:grid-cols-12 items-center gap-2 text-xs">
+                <div className="sm:col-span-4 truncate font-medium text-slate-800">
                   {merchant.ownerName}
                 </div>
-                <div className="col-span-6 relative h-3.5 bg-slate-100 rounded-xs overflow-hidden">
+                <div className="sm:col-span-6 relative h-3.5 bg-slate-100 rounded-xs overflow-hidden">
                   {/* Tier A threshold marker at 740 -> (740-300)/600 = 73.3% */}
                   <div
                     className="absolute top-0 bottom-0 border-l border-dashed border-slate-400 z-10"
@@ -515,7 +529,7 @@ export function QueuePortfolioCharts({ items }: QueuePortfolioChartsProps) {
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <div className="col-span-2 text-right font-mono tabular-nums font-semibold text-slate-900 whitespace-nowrap">
+                <div className="sm:col-span-2 min-w-[44px] text-right font-mono tabular-nums font-semibold text-slate-900 whitespace-nowrap">
                   {assessment.score}{' '}
                   <span className={isAlert ? 'text-red-700' : 'text-slate-400'}>
                     {isAlert ? '!' : assessment.riskBand.replace('Tier ', '')}
@@ -653,11 +667,11 @@ export function HalkhataCashflowCharts({ merchant, isBn }: HalkhataChartsProps) 
 
   return (
     <section className="bg-white border border-slate-200 rounded-lg p-4 space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-semibold text-slate-900">
           {isBn ? 'লেনদেন ও মাধ্যম বিশ্লেষণ' : 'Cashflow & Channel Breakdown'}
         </h2>
-        <span className="font-mono text-[11px] text-emerald-700 font-medium">
+        <span className="font-mono text-[11px] text-emerald-700 font-medium whitespace-nowrap shrink-0">
           {isBn ? 'মোট প্রবাহ' : 'Inflow'} {formatBdt(totalInflow)}
         </span>
       </div>
@@ -734,9 +748,9 @@ export function SignalsVerificationCharts({
   const mfsDash = (mfsSharePct / 100) * dashCirc;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
       {/* Left 7 Cols: MFS Cashflow Reconciliation */}
-      <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-6">
+      <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-4 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
@@ -810,7 +824,7 @@ export function SignalsVerificationCharts({
       </section>
 
       {/* Right 5 Cols: 6-Month Utility Punctuality Chart */}
-      <section className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between">
+      <section className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-4 sm:p-6 flex flex-col justify-between">
         <div className="flex items-start justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
@@ -884,10 +898,10 @@ export function LoanComparisonCharts({ schedule, isBn }: LoanComparisonChartsPro
       : 0;
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5">
       {/* Left 6 Cols: VERIN vs Informal Dadon Cost Bar Comparison */}
-      <section className="xl:col-span-6 bg-white border border-slate-200 rounded-lg p-5 space-y-3.5">
-        <div className="flex items-start justify-between gap-3">
+      <section className="xl:col-span-6 bg-white border border-slate-200 rounded-lg p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
               {isBn ? 'সুদের খরচ: ভেরিন বনাম দাদন' : 'Interest Cost: VERIN Bank vs. Informal Dadon'}
@@ -898,7 +912,7 @@ export function LoanComparisonCharts({ schedule, isBn }: LoanComparisonChartsPro
                 : `Total borrowing cost over ${schedule.tenorMonths} months for ${formatBdt(schedule.principalBdt)}`}
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 font-mono text-xs font-semibold text-emerald-800 whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 font-mono text-xs font-semibold text-emerald-800 whitespace-nowrap shrink-0">
             {savingsPct}% {isBn ? 'সাশ্রয়' : 'lower'}
           </span>
         </div>
@@ -944,19 +958,19 @@ export function LoanComparisonCharts({ schedule, isBn }: LoanComparisonChartsPro
           </div>
         </div>
 
-        <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-xs">
+        <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
           <span className="text-slate-600">
             {isBn ? 'ব্যবসায় ধরে রাখা নগদ সাশ্রয়' : 'Working capital retained by merchant'}
           </span>
-          <span className="font-mono text-base font-bold text-emerald-700">
+          <span className="font-mono text-base font-bold text-emerald-700 whitespace-nowrap shrink-0">
             +{formatBdt(schedule.interestSavedVsDadonBdt)}
           </span>
         </div>
       </section>
 
       {/* Right 6 Cols: Monthly Principal vs Interest Stacked Bars */}
-      <section className="xl:col-span-6 bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between">
-        <div className="flex items-start justify-between gap-3">
+      <section className="xl:col-span-6 bg-white border border-slate-200 rounded-lg p-4 sm:p-5 flex flex-col justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
               {isBn ? 'মাসিক কিস্তির আসল বনাম সুদ বিভাজন' : 'Monthly EMI Breakdown (Principal vs. Interest)'}
@@ -1035,9 +1049,9 @@ export function PortfolioImpactCharts({
   const womenPct = Math.round((womenLedCount / Math.max(1, rows.length)) * 100);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
       {/* Left 5 Cols: Bangladesh Bank NFIS Inclusion Wedge + Inclusion Mix */}
-      <section className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between gap-4">
+      <section className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-4 sm:p-5 flex flex-col justify-between gap-4">
         <div>
           <h2 className="text-sm font-semibold text-slate-900">
             SDG 8.10.2 Financial Inclusion Wedge
@@ -1092,8 +1106,8 @@ export function PortfolioImpactCharts({
       </section>
 
       {/* Right 7 Cols: Eligible Working Capital & Dadon Saved by Enterprise */}
-      <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between gap-3">
-        <div className="flex items-start justify-between gap-2">
+      <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-4 sm:p-5 flex flex-col justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
               Unlocked Working Capital &amp; Household Interest Saved
@@ -1114,7 +1128,7 @@ export function PortfolioImpactCharts({
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3 sm:space-y-2.5">
           {rows.map(({ merchant, assessment, schedule }) => {
             const capPct =
               assessment.recommendedLimitBdt <= 0
@@ -1125,12 +1139,22 @@ export function PortfolioImpactCharts({
                 ? 0
                 : Math.max(3, Math.round((schedule.interestSavedVsDadonBdt / maxCap) * 100));
             return (
-              <div key={merchant.id} className="grid grid-cols-12 items-center gap-2 text-xs">
-                <div className="col-span-4 truncate">
-                  <span className="font-medium text-slate-900">{merchant.ownerName}</span>
-                  <span className="text-[11px] text-slate-500 ml-1">({merchant.district})</span>
+              <div key={merchant.id} className="space-y-1.5 sm:space-y-0 sm:grid sm:grid-cols-12 sm:items-center sm:gap-2 text-xs">
+                <div className="flex items-baseline justify-between gap-2 sm:block sm:col-span-4 min-w-0">
+                  <div className="truncate min-w-0">
+                    <span className="font-medium text-slate-900">{merchant.ownerName}</span>
+                    <span className="text-[11px] text-slate-500 ml-1">({merchant.district})</span>
+                  </div>
+                  <div className="sm:hidden font-mono tabular-nums whitespace-nowrap shrink-0 text-right">
+                    <span className="font-semibold text-emerald-700">
+                      {formatBdt(assessment.recommendedLimitBdt)}
+                    </span>
+                    <span className="text-[10px] text-slate-500 ml-1.5">
+                      saved {formatBdt(schedule.interestSavedVsDadonBdt)}
+                    </span>
+                  </div>
                 </div>
-                <div className="col-span-5 space-y-1">
+                <div className="sm:col-span-5 space-y-1">
                   <div className="h-2 bg-slate-100 rounded-xs overflow-hidden">
                     <div className="h-full bg-emerald-700 rounded-xs" style={{ width: `${capPct}%` }} />
                   </div>
@@ -1138,7 +1162,7 @@ export function PortfolioImpactCharts({
                     <div className="h-full bg-amber-500 rounded-xs" style={{ width: `${savePct}%` }} />
                   </div>
                 </div>
-                <div className="col-span-3 text-right font-mono tabular-nums whitespace-nowrap">
+                <div className="hidden sm:block sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap">
                   <span className="font-semibold text-emerald-700">
                     {formatBdt(assessment.recommendedLimitBdt)}
                   </span>

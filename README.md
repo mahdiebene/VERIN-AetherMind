@@ -7,6 +7,13 @@
 **UN SDG Alignment:** **SDG Target 8.10** (*Indicator 8.10.2: Proportion of adults with a financial institution or mobile-money-service account*)  
 **License:** MIT License (Open Source)
 
+### Round 1 Submission Links (All Public)
+- **Live Frontend Prototype:** [https://verin-self.vercel.app/](https://verin-self.vercel.app/)
+- **Interactive Pitch Deck Viewer:** [https://verin-self.vercel.app/pitch-deck](https://verin-self.vercel.app/pitch-deck)
+- **Lean Canvas / Pitch Deck PDF (Google Drive):** [https://drive.google.com/file/d/1LpKPch2NBv1N4RQo1dpdL6j1AucpnAw9/view](https://drive.google.com/file/d/1LpKPch2NBv1N4RQo1dpdL6j1AucpnAw9/view)
+- **3-Minute Video Pitch (YouTube):** [https://www.youtube.com/watch?v=AZFj_yaHpEw](https://www.youtube.com/watch?v=AZFj_yaHpEw)
+- **Public Code Repository (GitHub):** [https://github.com/mahdiebene/VERIN-AetherMind](https://github.com/mahdiebene/VERIN-AetherMind)
+
 > **VERIN** (*Verified Rin* — where **Rin / ঋণ** means *loan* in Bangla) is a B2B2C alternative credit underwriting platform and free bilingual Digital Halkhata that turns everyday micro-merchant cashflows, Mobile Financial Services (MFS) velocity, and utility payment records into auditable, bank-grade credit dossiers for licensed banks and MFIs in Bangladesh.
 
 ---

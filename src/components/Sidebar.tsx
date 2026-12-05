@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   BookOpen,
   Building2,
@@ -45,8 +46,17 @@ export function Sidebar({
 }: SidebarProps) {
   const isBn = role === 'merchant' && language === 'bn';
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') onCloseMobile();
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen, onCloseMobile]);
+
   const navContent = (
-    <div className="flex h-full flex-col justify-between bg-white border-r border-slate-200">
+    <div className="flex h-full flex-col justify-between bg-white border-r border-slate-200 overflow-y-auto">
       <div>
         <div className="flex h-16 items-center justify-between px-6 border-b border-slate-200">
           <a
@@ -263,7 +273,12 @@ export function Sidebar({
 
       {/* Mobile slide-over sidebar */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
           <div
             className="fixed inset-0 bg-slate-900/40"
             onClick={onCloseMobile}

@@ -126,15 +126,15 @@ export function MerchantHalkhata({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="merchant-profile-switch" className="text-xs font-medium text-slate-500 whitespace-nowrap">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <label htmlFor="merchant-profile-switch" className="text-xs font-medium text-slate-500 whitespace-nowrap shrink-0">
             {isBn ? 'দোকান নির্বাচন' : 'Active Shop'}
           </label>
           <select
             id="merchant-profile-switch"
             value={merchant.id}
             onChange={(e) => onSelectMerchant(e.target.value)}
-            className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-800 focus:border-emerald-700 focus:outline-none"
+            className="flex-1 sm:flex-initial min-w-0 px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-800 focus:border-emerald-700 focus:outline-none truncate"
           >
             {merchants.map((m) => (
               <option key={m.id} value={m.id}>
@@ -146,50 +146,50 @@ export function MerchantHalkhata({
       </div>
 
       {/* Flat Hairline Ledger Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 bg-white border border-slate-200 rounded-lg divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-        <div className="p-3.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">
             {isBn ? 'মাসিক মোট বিক্রি' : 'Monthly Gross Sales'}
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-slate-900 whitespace-nowrap">
             {formatBdt(merchant.scoringInputs.monthlyGrossSalesBdt)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums">
             {merchant.scoringInputs.activeLedgerDays90}/90 {isBn ? 'দিন সক্রিয়' : 'active days'}
           </p>
         </div>
-        <div className="p-3.5">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">
             {isBn ? 'সাম্প্রতিক নগদ বিক্রি' : 'Recent Logged Sales'}
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-emerald-700 whitespace-nowrap">
             {formatBdt(summary.cashSales)}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums">
             {isBn ? 'বিকাশ/নগদ' : 'MFS share'}: {merchant.scoringInputs.mfsSharePct}%
           </p>
         </div>
-        <div className="p-3.5">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">
             {isBn ? 'বাকি আদায়ের হার' : '30-Day Baki Recovery'}
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-slate-900 whitespace-nowrap">
             {merchant.scoringInputs.bakiRecoveryPct}%
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500 font-mono tabular-nums">
             {isBn ? 'আদায়' : 'Collected'} {formatBdt(summary.bakiCollected)}
           </p>
         </div>
-        <div className="p-3.5">
+        <div className="bg-white p-3 sm:p-4">
           <p className="text-xs font-medium text-slate-500">
             {isBn ? 'ভেরিন ক্রেডিট স্কোর' : 'Live Verin Score'}
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
-            {assessment.score} <span className="text-sm font-normal text-slate-400">/ 900</span>
+          <p className="mt-1 font-mono text-base sm:text-xl xl:text-2xl font-semibold tabular-nums text-emerald-700 whitespace-nowrap">
+            {assessment.score} <span className="text-xs sm:text-sm font-normal text-slate-400">/ 900</span>
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500">
             {isBn ? 'ঋণ সীমা' : 'Eligible cap'}:{' '}
-            <span className="font-mono tabular-nums text-slate-800">
+            <span className="font-mono tabular-nums text-slate-800 whitespace-nowrap">
               {formatBdt(assessment.recommendedLimitBdt)}
             </span>
           </p>
@@ -315,8 +315,8 @@ export function MerchantHalkhata({
 
           {/* Ledger Table */}
           <section className="bg-white border border-slate-200 rounded-lg">
-            <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="relative flex-1 max-w-xs">
+            <div className="p-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="relative flex-1 lg:max-w-xs">
                 <label htmlFor="ledger-search" className="sr-only">
                   Search ledger entries
                 </label>
@@ -331,7 +331,7 @@ export function MerchantHalkhata({
                 />
               </div>
 
-              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md overflow-x-auto">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-md w-full lg:w-auto">
                 <button
                   type="button"
                   onClick={() => setEntryFilter('all')}
@@ -361,41 +361,68 @@ export function MerchantHalkhata({
                 {isBn ? 'কোনো এন্ট্রি পাওয়া যায়নি।' : 'No ledger entries match this filter.'}
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
-                      <th className="py-3 pl-5 pr-3">{isBn ? 'তারিখ' : 'Date'}</th>
-                      <th className="py-3 px-3">{isBn ? 'ধরন' : 'Type'}</th>
-                      <th className="py-3 px-3">{isBn ? 'বিবরণ' : 'Counterparty & Note'}</th>
-                      <th className="py-3 px-3">{isBn ? 'মাধ্যম' : 'Channel'}</th>
-                      <th className="py-3 pl-3 pr-5 text-right">{isBn ? 'পরিমাণ' : 'Amount'}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-sm">
-                    {visibleEntries.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-slate-50">
-                        <td className="py-3 pl-5 pr-3 font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
-                          {entry.date}
-                        </td>
-                        <td className={`py-3 px-3 text-xs font-medium whitespace-nowrap ${typeColorClass(entry.type)}`}>
-                          {ENTRY_TYPE_LABELS[entry.type][language]}
-                        </td>
-                        <td className="py-3 px-3">
-                          <div className="font-medium text-slate-900">{entry.counterparty}</div>
-                          <div className="text-xs text-slate-500">{entry.note}</div>
-                        </td>
-                        <td className="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">
-                          {entry.channel}
-                        </td>
-                        <td className="py-3 pl-3 pr-5 text-right font-mono font-medium tabular-nums text-slate-900 whitespace-nowrap">
+              <>
+                {/* Mobile Ledger Cards */}
+                <div className="md:hidden divide-y divide-slate-200">
+                  {visibleEntries.map((entry) => (
+                    <div key={entry.id} className="p-4 space-y-1.5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <span className={`text-xs font-semibold ${typeColorClass(entry.type)}`}>
+                            {ENTRY_TYPE_LABELS[entry.type][language]}
+                          </span>
+                          <span className="mx-1.5 text-slate-300" aria-hidden="true">·</span>
+                          <span className="font-mono text-xs text-slate-500">{entry.date}</span>
+                          <span className="mx-1.5 text-slate-300" aria-hidden="true">·</span>
+                          <span className="text-xs text-slate-600">{entry.channel}</span>
+                        </div>
+                        <span className="font-mono text-sm font-semibold tabular-nums text-slate-900 whitespace-nowrap shrink-0">
                           {formatBdt(entry.amountBdt)}
-                        </td>
+                        </span>
+                      </div>
+                      <div className="text-sm font-medium text-slate-900">{entry.counterparty}</div>
+                      <div className="text-xs text-slate-500">{entry.note}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Ledger Table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-500">
+                        <th className="py-3 pl-5 pr-3">{isBn ? 'তারিখ' : 'Date'}</th>
+                        <th className="py-3 px-3">{isBn ? 'ধরন' : 'Type'}</th>
+                        <th className="py-3 px-3">{isBn ? 'বিবরণ' : 'Counterparty & Note'}</th>
+                        <th className="py-3 px-3">{isBn ? 'মাধ্যম' : 'Channel'}</th>
+                        <th className="py-3 pl-3 pr-5 text-right">{isBn ? 'পরিমাণ' : 'Amount'}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 text-sm">
+                      {visibleEntries.map((entry) => (
+                        <tr key={entry.id} className="hover:bg-slate-50">
+                          <td className="py-3 pl-5 pr-3 font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
+                            {entry.date}
+                          </td>
+                          <td className={`py-3 px-3 text-xs font-medium whitespace-nowrap ${typeColorClass(entry.type)}`}>
+                            {ENTRY_TYPE_LABELS[entry.type][language]}
+                          </td>
+                          <td className="py-3 px-3">
+                            <div className="font-medium text-slate-900">{entry.counterparty}</div>
+                            <div className="text-xs text-slate-500">{entry.note}</div>
+                          </td>
+                          <td className="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">
+                            {entry.channel}
+                          </td>
+                          <td className="py-3 pl-3 pr-5 text-right font-mono font-medium tabular-nums text-slate-900 whitespace-nowrap">
+                            {formatBdt(entry.amountBdt)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </section>
         </div>

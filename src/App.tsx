@@ -38,9 +38,25 @@ export default function App() {
     [merchants]
   );
 
+  function handleRoleChange(nextRole: WorkspaceRole) {
+    setRole(nextRole);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }
+
+  function handleUnderwriterTabChange(tab: UnderwriterTab) {
+    setUnderwriterTab(tab);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }
+
+  function handleMerchantTabChange(tab: MerchantTab) {
+    setMerchantTab(tab);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }
+
   function handleInspectMerchant(merchantId: string) {
     setSelectedMerchantId(merchantId);
     setUnderwriterTab('dossier');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }
 
   function handleUpdateStatus(merchantId: string, status: ReviewStatus, note: string) {
@@ -139,15 +155,30 @@ export default function App() {
     return language === 'bn' ? 'মার্চেন্ট / ঋণ পরিকল্পনা' : 'Merchant / Loan Planner';
   }, [role, underwriterTab, merchantTab, selectedMerchant.ownerName, language]);
 
+  const mobileBreadcrumb = useMemo(() => {
+    if (role === 'underwriter') {
+      if (underwriterTab === 'queue') return 'Underwriting Queue';
+      if (underwriterTab === 'dossier') return `Dossier · ${selectedMerchant.ownerName}`;
+      return 'UN SDG 8.10 Impact';
+    }
+    if (merchantTab === 'halkhata') {
+      return language === 'bn' ? 'ডিজিটাল হালখাতা' : 'Daily Halkhata';
+    }
+    if (merchantTab === 'signals') {
+      return language === 'bn' ? 'যাচাইকৃত তথ্য' : 'Verified Signals';
+    }
+    return language === 'bn' ? 'ঋণ পরিকল্পনা' : 'Loan Planner';
+  }, [role, underwriterTab, merchantTab, selectedMerchant.ownerName, language]);
+
   return (
     <div className="min-h-screen flex bg-slate-50 text-slate-900">
       <Sidebar
         role={role}
-        onRoleChange={setRole}
+        onRoleChange={handleRoleChange}
         underwriterTab={underwriterTab}
-        onUnderwriterTabChange={setUnderwriterTab}
+        onUnderwriterTabChange={handleUnderwriterTabChange}
         merchantTab={merchantTab}
-        onMerchantTabChange={setMerchantTab}
+        onMerchantTabChange={handleMerchantTabChange}
         language={language}
         pendingCount={pendingCount}
         mobileOpen={mobileMenuOpen}
@@ -156,22 +187,26 @@ export default function App() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Clean Contextual Top Bar */}
-        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="h-14 sm:h-16 bg-white border-b border-slate-200 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 rounded-md"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-sm font-medium text-slate-600 truncate">
+            <span className="sm:hidden text-sm font-semibold text-slate-800 truncate">
+              {mobileBreadcrumb}
+            </span>
+            <span className="hidden sm:inline text-sm font-medium text-slate-600 truncate">
               {breadcrumb}
             </span>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {role === 'merchant' ? (
               <div
                 role="group"
@@ -200,17 +235,18 @@ export default function App() {
             ) : (
               <button
                 type="button"
-                onClick={() => setRole('merchant')}
-                className="px-4 py-2 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md transition-colors whitespace-nowrap shrink-0"
+                onClick={() => handleRoleChange('merchant')}
+                className="px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-md transition-colors whitespace-nowrap shrink-0"
               >
-                Switch to Merchant View
+                <span className="sm:hidden">Merchant View</span>
+                <span className="hidden sm:inline">Switch to Merchant View</span>
               </button>
             )}
           </div>
         </header>
 
         {/* Main Viewport */}
-        <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-3.5 sm:p-6 max-w-7xl w-full mx-auto">
           {role === 'underwriter' && underwriterTab === 'queue' && (
             <UnderwritingQueue
               merchants={merchants}
@@ -240,7 +276,7 @@ export default function App() {
               language={language}
               onSelectMerchant={setSelectedMerchantId}
               onAddLedgerEntry={handleAddLedgerEntry}
-              onOpenLoanPlanner={() => setMerchantTab('planner')}
+              onOpenLoanPlanner={() => handleMerchantTabChange('planner')}
             />
           )}
 
